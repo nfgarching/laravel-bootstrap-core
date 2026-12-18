@@ -100,6 +100,8 @@ core/
 │   ├── Helpers/                     Config, DateTime, Paginate, RouteRoles
 │   ├── Livewire/                    Counter, Raw, Modals/Field, Modals/Multi
 │   ├── Modals/ModalRegistry.php
+│   ├── Datasets/                    DatasetContext (Übergabe zwischen Packages)
+│   ├── Events/                      DatasetRequested, DatasetContextExpanding
 │   ├── Models/                      Prop, DatasetEntry
 │   ├── Navigation/                  NavbarNavigation, SidebarNavigation
 │   ├── Services/Verlauf.php
@@ -108,6 +110,24 @@ core/
 ```
 
 ---
+
+## DatasetContext
+
+`Nfgarching\Core\Datasets\DatasetContext` ist das Übergabe-Objekt zwischen den
+Packages (Chatbot, Textbot, Mailer …): Kürzel => ID, z. B.
+`['akte' => 123, 'dokument' => 456]`. Weitergereicht wird nur dieser Bezug, nie
+die Werte.
+
+- Kürzel meldet die Anwendung an: `DatasetContext::alias('akte', Akte::class)`.
+- Erzeugen: `fromArray($context)`, `fromModel($modelType, $modelId)`, `empty()`;
+  verändern (unveränderlich, liefert neu): `with()`, `without()`, `merge()`, `fill()`.
+- `dataset()` fragt die Werte bei der Anwendung an (Event
+  `Nfgarching\Core\Events\DatasetRequested`, Listener füllt `$dataset`).
+- `expand()` ergänzt abgeleitete Bezüge (Event `DatasetContextExpanding`,
+  Listener ersetzt `$context`; vorhandene Bezüge bleiben).
+- `toArray()` sortiert angemeldete Kürzel in Anmelde-Reihenfolge nach vorn.
+
+Ablauf und Teilnehmer: `docs/Datasets.md` der Anwendung.
 
 ## Routen
 

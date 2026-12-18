@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
 
+- 2026-12-18: `Datasets\DatasetContext` als Übergabe-Objekt zwischen den
+  Packages (Kürzel => ID) mit den Events `Events\DatasetRequested` (Werte) und
+  `Events\DatasetContextExpanding` (abgeleitete Bezüge).
 - 2026-10-23: Rollenprüfung für die Package-Routen über
   `Helpers\RouteRoles` und `config('app.route_roles')` (Gruppen `admin`,
   `partner`, `user`); nur aktiv mit spatie/laravel-permission. Alias `role`
