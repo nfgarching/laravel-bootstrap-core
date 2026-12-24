@@ -117,13 +117,6 @@
             </x-table.row>
         @endif
 
-        <x-table.row :acc_id="$token" :$toggleRows>{{-- [DUMP] Item --}}
-            <td>[DUMP] Item</td>
-            <x-slot:row2>
-                <td>@php dump($item->attributesToArray()); @endphp</td>
-            </x-slot:row2>
-        </x-table.row>
-
         <x-table.row :acc_id="$token" :$toggleRows>{{-- EMPTY --}}
             <td>[EMPTY]</td>
             <x-slot:row2>
